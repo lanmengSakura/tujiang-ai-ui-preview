@@ -1,0 +1,1121 @@
+/* full-v2 keeps the v8 homepage intact and only adds a route layer around it. */
+.mobile-feature-menu {
+  display: none;
+}
+
+.feature-workspace {
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(27, 29, 28, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 29, 28, 0.018) 1px, transparent 1px),
+    var(--paper);
+  background-size: 40px 40px;
+}
+
+.feature-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--paper);
+}
+
+.app.feature-mode {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+.app.feature-mode > .studio,
+.app.feature-mode > .panel-reopen,
+.app.feature-mode > .tweaks-trigger,
+.app.feature-mode > .tweaks {
+  display: none;
+}
+
+.avatar {
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease), background 160ms var(--ease);
+}
+
+.avatar:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: var(--blue-soft);
+  transform: translateY(-1px);
+}
+
+.feature-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.feature-picker-group {
+  grid-column: 1 / -1;
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.feature-picker-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.feature-picker-button:hover {
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: var(--blue-soft);
+}
+
+.feature-picker-button span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+@media (max-width: 820px) {
+  .mobile-feature-menu {
+    display: grid;
+  }
+
+  .feature-workspace {
+    height: calc(100vh - 88px);
+    min-height: 560px;
+    padding-bottom: 0;
+  }
+
+  .feature-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-mode .rail-nav {
+    justify-content: center;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature-workspace {
+    height: calc(100vh - 82px);
+  }
+}
+
+/* v2 polish: image cards are square and pointer focus cannot pin actions open. */
+.art-card,
+.card-media,
+.card-media > img,
+.media-actions,
+.card-title-overlay {
+  border-radius: 0 !important;
+}
+
+.art-card.selected .media-actions,
+.art-card:focus-within .media-actions,
+.app[data-layout="masonry"] .art-card.selected .media-actions,
+.app[data-layout="masonry"] .art-card:focus-within .media-actions {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.art-card:hover .media-actions,
+.art-card:focus-visible .media-actions,
+.art-card:has(:focus-visible) .media-actions,
+.app[data-layout="masonry"] .art-card:hover .media-actions,
+.app[data-layout="masonry"] .art-card:focus-visible .media-actions,
+.app[data-layout="masonry"] .art-card:has(:focus-visible) .media-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.art-card:focus-within:not(:hover):not(:has(:focus-visible)) .card-title-overlay,
+.app[data-layout="masonry"] .art-card:focus-within:not(:hover):not(:has(:focus-visible)) .card-title-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.art-card:focus-within:not(:hover):not(:has(:focus-visible)) .card-type,
+.app[data-layout="masonry"] .art-card:focus-within:not(:hover):not(:has(:focus-visible)) .card-type {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.art-card:focus-visible .card-title-overlay,
+.app[data-layout="masonry"] .art-card:focus-visible .card-title-overlay {
+  opacity: 1;
+  transform: translateY(-56px);
+}
+
+.art-card:focus-visible .card-type,
+.app[data-layout="masonry"] .art-card:focus-visible .card-type {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+/* ── 视觉精调收尾：中文字体层级、8px 节奏、状态反馈 ───────────── */
+
+/* 功能选择器：间距收敛到 8px 节奏，标题字体统一中文层级 */
+.feature-picker {
+  gap: 8px;
+}
+
+.feature-picker-group {
+  font-family: var(--title-font);
+  letter-spacing: 0.14em;
+}
+
+.feature-picker-group:first-of-type {
+  margin-top: 0;
+}
+
+.feature-picker-button {
+  gap: 8px;
+  padding: 0 14px;
+  font-family: var(--title-font);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    border-color 160ms var(--ease),
+    background 160ms var(--ease),
+    transform 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.feature-picker-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm, 0 6px 16px rgba(38, 32, 24, 0.07));
+}
+
+.feature-picker-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.feature-picker-button:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.35);
+  outline-offset: 2px;
+}
+
+.feature-picker-button span {
+  font-size: 15px;
+  transition: color 160ms var(--ease);
+}
+
+.feature-picker-button:hover span {
+  color: var(--ink);
+}
+
+/* 头像按钮：键盘可达与按压反馈 */
+.avatar:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.35);
+  outline-offset: 2px;
+}
+
+.avatar:active {
+  transform: translateY(0);
+}
+
+/* 卡片操作栏动效时序统一（默认隐藏逻辑不变） */
+.art-card .media-actions,
+.art-card .card-title-overlay,
+.art-card .card-type {
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .feature-picker-button,
+  .art-card .media-actions,
+  .art-card .card-title-overlay,
+  .art-card .card-type {
+    transition: none;
+  }
+
+  .avatar:hover,
+  .feature-picker-button:hover {
+    transform: none;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   v4 最终覆盖 · 字体与布局精调（本段为最终层，覆盖上方同名规则）
+   标题：Noto Serif SC（思源宋体，SIL OFL 1.1，本地子集 woff2）
+   正文：Noto Sans SC（思源黑体，SIL OFL 1.1，本地子集 woff2）
+   层级：展示 40-64 / 页面 25-27 / 区块 24-33 / 卡片 13.5-14 /
+         正文 13-14 / 辅助 11-12.5 / 微观 ≥10（消灭 8-9px 小字）
+   ══════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("fonts/NotoSerifSC-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("fonts/NotoSansSC-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --title-font: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  --body-font: "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+/* 中文标题用衬线时不套用西文负字距 */
+.hero h1,
+.hero-copy h1,
+.section-title h2,
+.studio-head h2,
+.page-heading strong,
+.detail-dialog .dialog-head h2 {
+  font-family: var(--title-font);
+  letter-spacing: 0;
+}
+
+/* ── 顶栏：标题层级与辅助文字可读性 ─────────────────────────── */
+.page-heading strong {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.page-heading span {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.view-switch button {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.search input {
+  font-size: 12.5px;
+}
+
+/* ── Hero：衬线大标题 + 正文呼吸感 ──────────────────────────── */
+.hero h1,
+.hero-copy h1 {
+  font-weight: 640;
+  line-height: 1.12;
+}
+
+.hero p,
+.hero-copy p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+.primary-button,
+.secondary-button {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* ── 区块标题：衬线统一层级，kicker 不再用 9px ─────────────── */
+.section-title small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.section-title h2 {
+  font-weight: 640;
+  line-height: 1.14;
+}
+
+.section-meta {
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.filter-chip {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── 瀑布流：直角无边框结构不变，卡内文字层级抬升 ──────────── */
+.card-type {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.card-body {
+  padding: 12px 2px 8px;
+}
+
+.card-body h3 {
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.card-meta {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.use-link {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ── 右侧生成台：标题衬线化，控件文字脱离 9-10px ────────────── */
+.studio-scroll {
+  padding: 24px 22px;
+}
+
+.studio-head small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.studio-head h2 {
+  font-size: 26px;
+  font-weight: 640;
+  line-height: 1.2;
+}
+
+.control-section {
+  padding: 18px 0;
+}
+
+.control-title strong {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.control-title span {
+  font-size: 11px;
+}
+
+.upload-zone strong,
+.pack-copy b {
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.upload-zone span,
+.pack-copy small {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.selected-reference strong {
+  font-size: 12.5px;
+}
+
+.selected-reference span {
+  font-size: 11px;
+}
+
+.tag-choice {
+  font-size: 11px;
+  font-weight: 560;
+}
+
+.generation-summary {
+  font-size: 11px;
+}
+
+.generate-button {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+/* ── 功能选择器：菜单项归正文字体（标题衬线只用于展示标题） ── */
+.feature-picker-group {
+  font-family: var(--body-font);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.feature-picker-button {
+  font-family: var(--body-font);
+  font-size: 13px;
+}
+
+/* ── 浮层与提示文字 ────────────────────────────────────────── */
+.nav-item .tooltip {
+  font-size: 12px;
+}
+
+.toast {
+  font-size: 11px;
+}
+
+/* ── 移动端：标题与控件随层级同步收敛 ──────────────────────── */
+@media (max-width: 820px) {
+  .hero h1,
+  .hero-copy h1 {
+    font-size: 40px;
+    line-height: 1.14;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+
+  .studio-head h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1,
+  .hero-copy h1 {
+    font-size: 34px;
+  }
+
+  .page-heading strong {
+    font-size: 17px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v5 三联 Banner 微动效
+   卡片换位 560ms / 文案中段错峰 / 图片轻景深；不自动轮播。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --hero-motion-duration: 560ms;
+  --hero-motion-ease: cubic-bezier(0.22, 0.78, 0.22, 1);
+}
+
+.hero-stage {
+  --hero-copy-out-x: -14px;
+  --hero-copy-in-x: 14px;
+}
+
+.hero-stage.is-prev {
+  --hero-copy-out-x: 14px;
+  --hero-copy-in-x: -14px;
+}
+
+.hero-slide {
+  will-change: left, right, width, height, opacity, transform, filter;
+  transition:
+    left var(--hero-motion-duration) var(--hero-motion-ease),
+    right var(--hero-motion-duration) var(--hero-motion-ease),
+    width var(--hero-motion-duration) var(--hero-motion-ease),
+    height var(--hero-motion-duration) var(--hero-motion-ease),
+    opacity 360ms var(--hero-motion-ease),
+    transform var(--hero-motion-duration) var(--hero-motion-ease),
+    filter 420ms var(--hero-motion-ease),
+    box-shadow var(--hero-motion-duration) var(--hero-motion-ease);
+}
+
+.hero-slide img {
+  will-change: transform;
+  transform: scale(1.055);
+  transition: transform 720ms var(--hero-motion-ease);
+}
+
+.hero-slide.is-left img {
+  transform: scale(1.065) translate3d(-1.25%, 0, 0);
+}
+
+.hero-slide.is-right img {
+  transform: scale(1.065) translate3d(1.25%, 0, 0);
+}
+
+.hero-slide.is-center img {
+  transform: scale(1.005) translate3d(0, 0, 0);
+}
+
+.hero-slide.is-center:hover img {
+  transform: scale(1.028) translate3d(0, 0, 0);
+}
+
+.hero-stage.is-switching .hero-slide {
+  pointer-events: none;
+}
+
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.12) 49%, transparent 64%);
+  transform: translate3d(-115%, 0, 0);
+}
+
+.hero-stage.is-switching.is-next::after {
+  animation: hero-light-sweep-next var(--hero-motion-duration) var(--hero-motion-ease) both;
+}
+
+.hero-stage.is-switching.is-prev::after {
+  animation: hero-light-sweep-prev var(--hero-motion-duration) var(--hero-motion-ease) both;
+}
+
+.hero-copy > * {
+  will-change: opacity, transform, filter;
+}
+
+.hero-copy.is-leaving > * {
+  animation: hero-copy-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.hero-copy.is-entering > * {
+  animation: hero-copy-in 360ms var(--hero-motion-ease) both;
+}
+
+.hero-copy.is-entering > :nth-child(2) {
+  animation-delay: 34ms;
+}
+
+.hero-copy.is-entering > :nth-child(3) {
+  animation-delay: 72ms;
+}
+
+.hero-copy.is-entering > :nth-child(4) {
+  animation-delay: 108ms;
+}
+
+.hero-dot.active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 3px 10px rgba(19, 17, 13, 0.18);
+}
+
+.hero-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+@keyframes hero-copy-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--hero-copy-out-x), -5px, 0);
+    filter: blur(2px);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--hero-copy-in-x), 8px, 0);
+    filter: blur(2.5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-light-sweep-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0);
+  }
+  34% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0);
+  }
+}
+
+@keyframes hero-light-sweep-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0);
+  }
+  34% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide img,
+  .hero-dot,
+  .hero-copy > * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-stage::after {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v6 · 站酷式景深轮播覆盖
+   用连续的 left / width / height 数值过渡完成真实换位；去掉掠光与模糊。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --hero-motion-duration: 620ms;
+  --hero-motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hero-slide,
+.hero-slide.is-left,
+.hero-slide.is-center,
+.hero-slide.is-right {
+  right: auto;
+  transform: translate3d(0, -50%, 0);
+}
+
+.hero-slide.is-left {
+  left: 0;
+  width: 29%;
+}
+
+.hero-slide.is-center {
+  left: 14%;
+  width: 72%;
+}
+
+.hero-slide.is-right {
+  left: 71%;
+  width: 29%;
+}
+
+.hero-slide.is-incoming {
+  z-index: 4;
+}
+
+.hero-slide.is-outgoing {
+  z-index: 2;
+}
+
+.hero-slide.is-wrapping {
+  z-index: 1;
+  animation: zcool-wrap-opacity var(--hero-motion-duration) var(--hero-motion-ease) both;
+}
+
+.hero-slide.is-left img,
+.hero-slide.is-right img {
+  transform: scale(1.035);
+}
+
+.hero-slide.is-center img {
+  transform: scale(1.002);
+}
+
+.hero-slide.is-center:hover img {
+  transform: scale(1.018);
+}
+
+.hero-stage::after,
+.hero-dots {
+  display: none;
+}
+
+.hero-copy.is-leaving > * {
+  animation: zcool-copy-out 220ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.hero-copy.is-entering > * {
+  animation: zcool-copy-in 320ms var(--hero-motion-ease) both;
+}
+
+.hero-copy.is-entering > :nth-child(2) {
+  animation-delay: 18ms;
+}
+
+.hero-copy.is-entering > :nth-child(3) {
+  animation-delay: 36ms;
+}
+
+.hero-copy.is-entering > :nth-child(4) {
+  animation-delay: 54ms;
+}
+
+@keyframes zcool-copy-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes zcool-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zcool-wrap-opacity {
+  0% {
+    opacity: 0.72;
+  }
+  18%,
+  76% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-slide.is-center {
+    left: 11%;
+    width: 78%;
+  }
+
+  .hero-slide.is-left {
+    left: 0;
+    width: 31%;
+  }
+
+  .hero-slide.is-right {
+    left: 69%;
+    width: 31%;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-slide.is-center {
+    left: 6%;
+    width: 88%;
+  }
+
+  .hero-slide.is-left {
+    left: 0;
+    width: 36%;
+  }
+
+  .hero-slide.is-right {
+    left: 64%;
+    width: 36%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-wrapping {
+    animation: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v10 · 柔和缓动覆盖
+   980ms / cubic-bezier(.42, 0, .58, 1) / 5s 自动换位。
+   保留三层角色轨迹，降低起步速度，并让侧卡明暗渐变衔接。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --hero-motion-duration: 980ms;
+  --hero-motion-ease: cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.hero-slide,
+.hero-slide.is-hidden,
+.hero-slide.is-left,
+.hero-slide.is-center,
+.hero-slide.is-right {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  z-index: 1;
+  width: 73.4%;
+  height: 100%;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+  filter: none;
+  box-shadow: none;
+  animation: none;
+  transition:
+    transform var(--hero-motion-duration) var(--hero-motion-ease),
+    left var(--hero-motion-duration) var(--hero-motion-ease),
+    width var(--hero-motion-duration) var(--hero-motion-ease),
+    opacity 360ms var(--hero-motion-ease);
+  will-change: left, width, transform;
+}
+
+.hero-slide.is-left,
+.hero-slide.is-right {
+  z-index: 2;
+  width: 49.66%;
+  opacity: 0.6;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-slide.is-left {
+  left: 24.83%;
+}
+
+.hero-slide.is-right {
+  left: 75.17%;
+}
+
+.hero-slide.is-center,
+.hero-slide.is-center.is-incoming {
+  left: 50%;
+  z-index: 3;
+  width: 73.4%;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 18px 42px rgba(31, 29, 24, 0.14);
+}
+
+.hero-slide.is-left.is-outgoing,
+.hero-slide.is-right.is-outgoing {
+  z-index: 2;
+}
+
+.hero-slide.is-hidden.is-wrapping {
+  z-index: 1;
+  opacity: 0;
+  animation: none !important;
+}
+
+.hero-slide img,
+.hero-slide.is-left img,
+.hero-slide.is-center img,
+.hero-slide.is-right img {
+  transform: scale(1.002);
+  transition: transform 1000ms var(--hero-motion-ease);
+}
+
+.hero-slide.is-center:hover img {
+  transform: scale(1.018);
+}
+
+@media (max-width: 980px) {
+  .hero-slide,
+  .hero-slide.is-hidden,
+  .hero-slide.is-center {
+    left: 50%;
+    width: 82%;
+  }
+
+  .hero-slide.is-left,
+  .hero-slide.is-right {
+    width: 56%;
+  }
+
+  .hero-slide.is-left {
+    left: 28%;
+  }
+
+  .hero-slide.is-right {
+    left: 72%;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-slide,
+  .hero-slide.is-hidden,
+  .hero-slide.is-center {
+    left: 50%;
+    width: 88%;
+  }
+
+  .hero-slide.is-left,
+  .hero-slide.is-right {
+    width: 64%;
+    height: 100%;
+    opacity: 0.48;
+  }
+
+  .hero-slide.is-left {
+    left: 32%;
+  }
+
+  .hero-slide.is-right {
+    left: 68%;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v14 · 旧版三卡景深 + 站酷自然轮播
+   恢复 v6 的 72/29 宽度、100/78 高度与重叠景深，保留 v13 的 680ms 角色交接。
+   ══════════════════════════════════════════════════════════════ */
+
+.hero-stage {
+  --hero-motion-duration: 680ms;
+  --hero-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-center-width: 72%;
+  --hero-side-width: 29%;
+  --hero-center-left: 14%;
+  --hero-left-x: 0%;
+  --hero-right-x: 71%;
+  --hero-center-height: 100%;
+  --hero-side-height: 78%;
+}
+
+.hero-stage .hero-slide,
+.hero-stage .hero-slide.is-hidden,
+.hero-stage .hero-slide.is-left,
+.hero-stage .hero-slide.is-center,
+.hero-stage .hero-slide.is-right {
+  top: 50%;
+  right: auto;
+  left: var(--hero-center-left);
+  z-index: 1;
+  width: var(--hero-center-width);
+  height: 100%;
+  border-radius: 14px;
+  opacity: 0;
+  pointer-events: none;
+  filter: none;
+  box-shadow: none;
+  animation: none !important;
+  transform: translate3d(0, -50%, 0) scale(0.9);
+  transition:
+    transform var(--hero-motion-duration) var(--hero-motion-ease),
+    left var(--hero-motion-duration) var(--hero-motion-ease),
+    width var(--hero-motion-duration) var(--hero-motion-ease),
+    height var(--hero-motion-duration) var(--hero-motion-ease) !important;
+  will-change: left, width, height, transform;
+}
+
+.hero-stage .hero-slide.is-left,
+.hero-stage .hero-slide.is-right {
+  z-index: 2;
+  width: var(--hero-side-width);
+  height: var(--hero-side-height);
+  opacity: 0.72;
+  pointer-events: auto;
+  filter: saturate(0.82) contrast(0.94);
+  box-shadow: 0 12px 30px rgba(31, 29, 24, 0.09);
+  transform: translate3d(0, -50%, 0) scale(1);
+}
+
+.hero-stage .hero-slide.is-left {
+  left: var(--hero-left-x);
+}
+
+.hero-stage .hero-slide.is-right {
+  left: var(--hero-right-x);
+}
+
+.hero-stage .hero-slide.is-center {
+  left: var(--hero-center-left);
+  z-index: 3;
+  width: var(--hero-center-width);
+  height: var(--hero-center-height);
+  opacity: 1;
+  pointer-events: auto;
+  filter: none;
+  transform: translate3d(0, -50%, 0) scale(1);
+  box-shadow: 0 20px 48px rgba(31, 29, 24, 0.17);
+}
+
+.hero-stage .hero-slide::after {
+  background: rgba(247, 246, 242, 0.16);
+}
+
+.hero-stage .hero-slide.is-center::after {
+  background:
+    linear-gradient(90deg, rgba(17, 16, 13, 0.78) 0%, rgba(17, 16, 13, 0.48) 36%, rgba(17, 16, 13, 0.04) 70%),
+    linear-gradient(0deg, rgba(12, 11, 9, 0.24), transparent 46%);
+}
+
+.hero-stage.is-switching .hero-slide {
+  pointer-events: none;
+}
+
+.hero-stage .hero-slide img,
+.hero-stage .hero-slide.is-center img {
+  transform: scale(1.002);
+  transition: transform 180ms ease;
+}
+
+.hero-stage .hero-slide.is-left img,
+.hero-stage .hero-slide.is-right img {
+  transform: scale(1.035);
+}
+
+.hero-stage .hero-slide.is-center:hover img {
+  transform: scale(1.018);
+}
+
+.hero-stage.is-switching .hero-slide img {
+  transform: scale(1.002) !important;
+}
+
+.hero-stage .hero-copy {
+  left: calc(var(--hero-center-left) + 34px);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 180ms ease, transform 180ms ease !important;
+}
+
+.hero-stage .hero-copy.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition-duration: 90ms !important;
+}
+
+.hero-stage .hero-copy.is-entering {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-stage .hero-copy.is-leaving > *,
+.hero-stage .hero-copy.is-entering > * {
+  animation: none !important;
+}
+
+@media (max-width: 980px) {
+  .hero-stage {
+    --hero-center-width: 78%;
+    --hero-side-width: 31%;
+    --hero-center-left: 11%;
+    --hero-left-x: 0%;
+    --hero-right-x: 69%;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-stage {
+    --hero-center-width: 88%;
+    --hero-side-width: 36%;
+    --hero-center-left: 6%;
+    --hero-left-x: 0%;
+    --hero-right-x: 64%;
+  }
+}

@@ -1,0 +1,902 @@
+/* v31 · 顶栏沉浸入口、同层换位控制与 AI 画布篮。 */
+
+.topbar {
+  grid-template-columns: minmax(330px, 1fr) minmax(360px, 680px) minmax(348px, 1fr);
+}
+
+.topbar-actions {
+  min-width: 348px;
+}
+
+.canvas-basket-trigger {
+  position: relative;
+}
+
+.canvas-basket-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 9px;
+  color: var(--accent-contrast);
+  background: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+}
+
+.canvas-basket-count[data-empty="true"] {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.canvas-basket-trigger.is-pop .canvas-basket-count {
+  animation: canvas-basket-pop 320ms var(--ease);
+}
+
+@keyframes canvas-basket-pop {
+  0% { transform: scale(0.72); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.layout-menu-preview-canvas {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 0.8fr 1.2fr;
+  gap: 3px;
+}
+
+.layout-menu-preview-canvas i:nth-child(1) {
+  grid-row: 1 / 3;
+}
+
+.layout-menu-preview-canvas i:nth-child(4) {
+  display: none;
+}
+
+.immersive-entry-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(62px, 1fr) 20px;
+  align-items: center;
+  gap: 8px;
+  width: 164px;
+  min-height: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  padding: 3px 6px 3px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #f6f4ef;
+  background: #171819;
+  box-shadow: 0 5px 14px rgba(25, 22, 18, 0.1);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.immersive-entry-card:hover,
+.immersive-entry-card:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  box-shadow: 0 8px 20px rgba(18, 16, 14, 0.18);
+  transform: translateY(-1px);
+}
+
+.immersive-entry-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.immersive-entry-stack {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 30px;
+  perspective: 220px;
+}
+
+.immersive-entry-stack img {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  width: 32px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.34);
+  transform-origin: center;
+  transition: transform 260ms var(--ease), filter 260ms var(--ease);
+}
+
+.immersive-entry-stack img:nth-child(1) {
+  filter: brightness(0.55);
+  transform: translate3d(-6px, -2px, -12px) rotate(-7deg);
+}
+
+.immersive-entry-stack img:nth-child(2) {
+  z-index: 2;
+  transform: translate3d(0, 0, 8px);
+}
+
+.immersive-entry-stack img:nth-child(3) {
+  filter: brightness(0.68);
+  transform: translate3d(7px, 2px, -8px) rotate(7deg);
+}
+
+.immersive-entry-card:hover .immersive-entry-stack img:nth-child(1),
+.immersive-entry-card:focus-visible .immersive-entry-stack img:nth-child(1) {
+  transform: translate3d(-9px, -3px, -4px) rotate(-10deg);
+}
+
+.immersive-entry-card:hover .immersive-entry-stack img:nth-child(2),
+.immersive-entry-card:focus-visible .immersive-entry-stack img:nth-child(2) {
+  transform: translate3d(0, -1px, 14px) scale(1.04);
+}
+
+.immersive-entry-card:hover .immersive-entry-stack img:nth-child(3),
+.immersive-entry-card:focus-visible .immersive-entry-stack img:nth-child(3) {
+  transform: translate3d(10px, 2px, 0) rotate(10deg);
+}
+
+.immersive-entry-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.immersive-entry-copy small {
+  color: rgb(var(--accent-rgb));
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.immersive-entry-copy strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.immersive-entry-copy span {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.immersive-entry-arrow {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  transition: color 180ms var(--ease), background 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.immersive-entry-card:hover .immersive-entry-arrow,
+.immersive-entry-card:focus-visible .immersive-entry-arrow {
+  color: var(--accent-contrast);
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: translate(2px, -2px);
+}
+
+.section-head {
+  align-items: center;
+}
+
+.hero-actions {
+  flex-wrap: wrap;
+}
+
+.hero-canvas-add.is-added,
+.canvas-add-link.is-added,
+.immersive-canvas-add.is-added {
+  border-color: rgba(var(--accent-rgb), 0.86) !important;
+  color: var(--accent-contrast) !important;
+  background: rgb(var(--accent-rgb)) !important;
+}
+
+.immersive-focus {
+  width: min(520px, calc(100vw - 56px));
+}
+
+.immersive-focus-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.immersive-focus-actions button {
+  min-width: 0;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+
+.media-actions,
+.app[data-layout="masonry"] .media-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.media-actions .prompt-link,
+.media-actions .use-link,
+.media-actions .canvas-add-link {
+  min-width: 0;
+  padding-inline: 7px;
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-actions .canvas-add-link {
+  min-height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(22, 22, 20, 0.72);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.media-actions .canvas-add-link:hover,
+.media-actions .canvas-add-link:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.84);
+  color: #fff;
+  background: rgba(22, 22, 20, 0.92);
+}
+
+.app[data-home-layout="canvas"] .hero {
+  min-height: 380px;
+}
+
+.app[data-home-layout="canvas"] #gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  grid-auto-rows: 72px;
+  gap: var(--gallery-gap);
+  columns: initial;
+}
+
+.app[data-home-layout="canvas"] .art-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #dcd8cf;
+  box-shadow: none;
+  break-inside: auto;
+  transform: none;
+}
+
+.app[data-home-layout="canvas"] .art-card:hover {
+  border: 0;
+  box-shadow: 0 12px 30px rgba(20, 18, 15, 0.16);
+  transform: translateY(-2px);
+}
+
+.app[data-home-layout="canvas"] .card-media,
+.app[data-home-layout="canvas"] .card-media img {
+  width: 100%;
+  height: 100%;
+}
+
+.app[data-home-layout="canvas"] .card-media img {
+  object-fit: cover;
+}
+
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 1) { grid-column: span 4; grid-row: span 6; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 2) { grid-column: span 4; grid-row: span 4; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 3) { grid-column: span 4; grid-row: span 5; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 4) { grid-column: span 3; grid-row: span 4; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 5) { grid-column: span 5; grid-row: span 6; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 6) { grid-column: span 4; grid-row: span 5; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 7) { grid-column: span 4; grid-row: span 4; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 8) { grid-column: span 3; grid-row: span 5; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 9) { grid-column: span 5; grid-row: span 5; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 10) { grid-column: span 4; grid-row: span 6; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 11) { grid-column: span 5; grid-row: span 4; }
+.app[data-home-layout="canvas"] .art-card:nth-child(12n + 12) { grid-column: span 3; grid-row: span 4; }
+
+html[data-appearance="night"] .immersive-entry-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #08090a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+html[data-appearance="night"] .app[data-home-layout="canvas"] .art-card {
+  background: #202328;
+}
+
+/* 以工作区宽度为准，而不是浏览器总宽度；固定侧栏不会再偷走断点空间。 */
+@container (max-width: 1420px) {
+  .topbar {
+    grid-template-columns: minmax(270px, 1fr) minmax(340px, 520px) auto;
+    column-gap: 16px;
+  }
+
+  .topbar-context {
+    gap: 10px;
+  }
+
+  .topbar-context .page-heading {
+    min-width: 108px;
+  }
+
+  .topbar-context .page-heading strong {
+    font-size: 17px;
+  }
+
+  .topbar-context .view-switch button {
+    padding-inline: 9px;
+  }
+}
+
+@container (max-width: 1240px) {
+  .topbar-context .page-heading span {
+    display: none;
+  }
+
+  .topbar-context .page-heading {
+    min-width: 104px;
+  }
+}
+
+@container (max-width: 1120px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 10px 14px;
+    align-items: center;
+  }
+
+  .topbar-context {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .topbar-context .page-heading {
+    width: auto;
+    min-width: 104px;
+  }
+
+  .topbar .search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  .topbar-actions {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 348px;
+    justify-self: end;
+  }
+}
+
+@container (max-width: 920px) {
+  .section-head {
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .immersive-entry-card {
+    width: 164px;
+  }
+
+  .app[data-home-layout="canvas"] #gallery {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: 64px;
+  }
+
+  .app[data-home-layout="canvas"] .art-card:nth-child(n) {
+    grid-column: span 4;
+    grid-row: span 5;
+  }
+
+  .app[data-home-layout="canvas"] .art-card:nth-child(3n + 1) {
+    grid-row: span 6;
+  }
+}
+
+@container (max-width: 680px) {
+  .topbar-context {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .topbar-actions {
+    min-width: 224px;
+  }
+
+  .immersive-entry-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 4px;
+  }
+
+  .immersive-entry-stack {
+    width: 30px;
+    height: 30px;
+    transform: none;
+  }
+
+  .immersive-entry-stack img {
+    left: 5px;
+    width: 21px;
+    height: 16px;
+  }
+
+  .immersive-entry-copy,
+  .immersive-entry-arrow {
+    display: none;
+  }
+
+  .media-actions,
+  .app[data-layout="masonry"] .media-actions {
+    gap: 3px;
+  }
+
+  .media-actions .prompt-link,
+  .media-actions .use-link,
+  .media-actions .canvas-add-link {
+    min-height: 30px;
+    padding-inline: 3px;
+    font-size: 9px;
+  }
+
+  .app[data-home-layout="canvas"] #gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 54px;
+  }
+
+  .app[data-home-layout="canvas"] .art-card:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 5;
+  }
+
+  .app[data-home-layout="canvas"] .art-card:nth-child(3n + 1) {
+    grid-row: span 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-basket-trigger.is-pop .canvas-basket-count {
+    animation: none;
+  }
+
+  .immersive-entry-card,
+  .immersive-entry-stack img,
+  .immersive-entry-arrow {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* v34 · 离线渲染的彩色 Siri 强动态波澜球；不参与全局主题换色。 */
+.immersive-float-orb {
+  position: fixed;
+  top: 47%;
+  right: clamp(18px, 2.2vw, 36px);
+  z-index: 34;
+  display: block;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #f8f5ef;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 220ms var(--ease), transform 260ms var(--ease), visibility 220ms var(--ease);
+  isolation: isolate;
+}
+
+.immersive-float-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 27% 27%, rgba(72, 231, 255, 0.82) 0 18%, transparent 48%),
+    radial-gradient(circle at 73% 29%, rgba(197, 169, 255, 0.76) 0 17%, transparent 47%),
+    radial-gradient(circle at 69% 73%, rgba(255, 79, 195, 0.72) 0 19%, transparent 49%),
+    radial-gradient(circle at 29% 72%, rgba(116, 76, 255, 0.78) 0 18%, transparent 48%);
+  box-shadow: none;
+  filter: blur(13px) saturate(1.18) brightness(1.06);
+  opacity: 0.62;
+  pointer-events: none;
+  transform: scale(1.13);
+  animation: immersive-orb-hug-glow 4.4s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  will-change: opacity, filter, transform;
+}
+
+.immersive-float-orb::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 27% 27%, rgba(72, 231, 255, 0.86) 0 18%, transparent 50%),
+    radial-gradient(circle at 73% 29%, rgba(197, 169, 255, 0.8) 0 17%, transparent 49%),
+    radial-gradient(circle at 69% 73%, rgba(255, 79, 195, 0.76) 0 19%, transparent 51%),
+    radial-gradient(circle at 29% 72%, rgba(116, 76, 255, 0.82) 0 18%, transparent 50%);
+  box-shadow: none;
+  filter: blur(18px) saturate(1.36) brightness(1.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.23);
+  transition: opacity 240ms var(--ease);
+  animation: immersive-orb-hover-aura 4.4s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  will-change: opacity, filter, transform;
+}
+
+.immersive-orb-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 16px 36px rgba(10, 11, 12, 0.1),
+    0 0 22px rgba(72, 231, 255, 0.12),
+    0 0 38px rgba(149, 108, 255, 0.14);
+  transform: translateY(-2px) scale(1.055);
+  transition: box-shadow 220ms var(--ease), transform 260ms var(--ease);
+}
+
+.immersive-orb-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 31% 22%, rgba(255, 255, 255, 0.22), transparent 27%),
+    radial-gradient(ellipse at 24% 62%, rgba(72, 231, 255, 0.13), transparent 43%),
+    radial-gradient(ellipse at 73% 46%, rgba(149, 108, 255, 0.18), transparent 47%);
+  box-shadow: none;
+  mix-blend-mode: screen;
+  opacity: 0.58;
+  pointer-events: none;
+  animation: immersive-orb-surface-breathe 4.4s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  will-change: opacity, filter;
+}
+
+.immersive-orb-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 35% 24%, rgba(255, 255, 255, 0.18), transparent 25%),
+    linear-gradient(145deg, transparent 35%, rgba(0, 0, 0, 0.48));
+  pointer-events: none;
+}
+
+.immersive-orb-art {
+  position: absolute;
+  /* v34.18 · 内裁素材自带的近白玻璃描边，避免悬停缩放结束后亮边重新露出。 */
+  inset: -25px;
+  display: block;
+  width: calc(100% + 50px);
+  height: calc(100% + 50px);
+  object-fit: contain;
+  filter: saturate(1.08) contrast(1.04);
+  transform: scale(1);
+  transition: filter 320ms var(--ease), transform 320ms var(--ease);
+}
+
+.immersive-orb-art[data-motion="animated"] {
+  animation: immersive-orb-siri-presence 2.35s cubic-bezier(0.42, 0, 0.32, 1) infinite;
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+
+.immersive-orb-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 15px);
+  z-index: 2;
+  display: grid;
+  width: 184px;
+  gap: 2px;
+  padding: 11px 13px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #f8f5ef;
+  background: #171819;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translate(8px, -50%) scale(0.96);
+  transform-origin: right center;
+  transition: opacity 180ms var(--ease), transform 220ms var(--ease);
+}
+
+.immersive-orb-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  background: #171819;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.immersive-orb-tooltip small {
+  color: rgb(var(--accent-rgb));
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.immersive-orb-tooltip strong {
+  font-size: 14px;
+  font-weight: 720;
+  letter-spacing: -0.015em;
+}
+
+.immersive-orb-tooltip span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 10px;
+}
+
+.immersive-float-orb:hover .immersive-orb-visual,
+.immersive-float-orb:focus-visible .immersive-orb-visual {
+  box-shadow:
+    0 20px 46px rgba(10, 11, 12, 0.06),
+    0 0 38px rgba(72, 231, 255, 0.3),
+    0 0 68px rgba(149, 108, 255, 0.34);
+  transform: translateY(-4px) scale(1.135);
+}
+
+.immersive-float-orb:hover::after,
+.immersive-float-orb:focus-visible::after {
+  opacity: 0.58;
+}
+
+.immersive-float-orb:hover .immersive-orb-art,
+.immersive-float-orb:focus-visible .immersive-orb-art {
+  filter: saturate(1.18) contrast(1.07);
+  transform: scale(1.035);
+}
+
+.immersive-float-orb:hover .immersive-orb-tooltip,
+.immersive-float-orb:focus-visible .immersive-orb-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+
+.immersive-float-orb:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.72);
+  outline-offset: 7px;
+}
+
+.app[data-creator-state="open"] .immersive-float-orb {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate(24px, -50%) scale(0.82);
+}
+
+@keyframes immersive-orb-surface-breathe {
+  0%, 100% {
+    opacity: 0.58;
+    filter: brightness(0.96);
+  }
+  48% {
+    opacity: 0.96;
+    filter: brightness(1.16) saturate(1.08);
+  }
+}
+
+@keyframes immersive-orb-hug-glow {
+  0%, 100% {
+    opacity: 0.62;
+    filter: blur(13px) saturate(1.18) brightness(1.06);
+    transform: scale(1.13);
+  }
+  48% {
+    opacity: 0.86;
+    filter: blur(16px) saturate(1.34) brightness(1.24);
+    transform: scale(1.19);
+  }
+}
+
+@keyframes immersive-orb-hover-aura {
+  0%, 100% {
+    filter: blur(18px) saturate(1.36) brightness(1.24);
+    transform: scale(1.23);
+  }
+  48% {
+    filter: blur(23px) saturate(1.54) brightness(1.44);
+    transform: scale(1.33);
+  }
+}
+
+@keyframes immersive-orb-siri-presence {
+  0%, 100% {
+    filter: saturate(1.08) contrast(1.04) brightness(0.94);
+    transform: scale(1.02) rotate(-1deg);
+  }
+  42% {
+    filter: saturate(1.24) contrast(1.08) brightness(1.12);
+    transform: scale(1.065) rotate(1.25deg);
+  }
+  70% {
+    filter: saturate(1.15) contrast(1.06) brightness(1.02);
+    transform: scale(1.04) rotate(0.35deg);
+  }
+}
+
+/* v34.11 · 左右键等同一次 Banner 按钮点击；解锁后按用户反馈提升到约 3× 播放速度。 */
+.depth-card.is-layer-swapping {
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(var(--accent-rgb), 0.55),
+    0 0 28px rgba(var(--accent-rgb), 0.16);
+}
+
+.depth-card.is-layer-swapping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.18) 48%, transparent 66%);
+  pointer-events: none;
+  transform: translateX(-115%);
+  animation: immersive-layer-sheen 327ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.immersive-swap-cue {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  z-index: 2147483601;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 126px;
+  padding: 9px 12px 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  color: #f5f2ec;
+  background: rgba(18, 19, 20, 0.92);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px) scale(0.94);
+}
+
+.immersive-swap-cue.is-visible {
+  animation: immersive-swap-cue 520ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.immersive-swap-cue-arrow {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
+  border-radius: 50%;
+  color: rgb(var(--accent-rgb));
+  background: rgba(var(--accent-rgb), 0.1);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.immersive-swap-cue[data-direction="right"] .immersive-swap-cue-arrow::before { content: "→"; }
+.immersive-swap-cue[data-direction="left"] .immersive-swap-cue-arrow::before { content: "←"; }
+
+.immersive-swap-cue-copy {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+}
+
+.immersive-swap-cue-copy strong {
+  font-size: 11px;
+  font-weight: 720;
+}
+
+.immersive-swap-cue-copy small {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 9px;
+}
+
+@keyframes immersive-layer-sheen {
+  to { transform: translateX(115%); }
+}
+
+@keyframes immersive-swap-cue {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.92); }
+  18%, 70% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -7px) scale(0.98); }
+}
+
+@media (max-width: 820px) {
+  .immersive-float-orb {
+    top: auto;
+    right: 14px;
+    bottom: 96px;
+    width: 54px;
+    height: 54px;
+    transform: none;
+  }
+
+  .immersive-orb-art {
+    inset: -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 36px);
+  }
+
+  .immersive-orb-tooltip,
+  .immersive-swap-cue {
+    display: none;
+  }
+
+  .app[data-creator-state="open"] .immersive-float-orb {
+    transform: translateX(18px) scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-float-orb::before,
+  .immersive-float-orb::after {
+    animation-duration: 4.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .immersive-float-orb::after {
+    transition-duration: 240ms !important;
+  }
+
+  .depth-card.is-layer-swapping::after {
+    animation-duration: 327ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .immersive-swap-cue.is-visible {
+    animation-duration: 520ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
