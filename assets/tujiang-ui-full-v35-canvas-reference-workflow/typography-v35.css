@@ -1,0 +1,207 @@
+/* v35.9 · 站酷式轻量无衬线排版 + Banner 圆黑展示字
+   功能 UI 保持轻量无衬线；寒蝉圆黑体仅用于 Banner 大标题。 */
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("fonts/NotoSansSC-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tujiang ChillRound Banner";
+  src: url("fonts/TujiangChillRoundBanner-Medium-GB2312.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ui-font: "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --title-font: var(--ui-font);
+  --banner-font: "Tujiang ChillRound Banner", var(--ui-font);
+  --body-font: var(--ui-font);
+  --weight-copy: 380;
+  --weight-control: 460;
+  --weight-label: 520;
+  --weight-active: 560;
+  --weight-display: 600;
+  --weight-banner: 500;
+}
+
+html {
+  font-synthesis: none;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--body-font);
+  font-weight: var(--weight-copy);
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--body-font);
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-weight: var(--weight-copy);
+}
+
+/* 首页：保留图片叙事尺度，把旧衬线和偏重字面收成轻黑体。 */
+.page-heading strong,
+.page-heading h1 {
+  font-family: var(--title-font);
+  font-weight: var(--weight-active);
+  letter-spacing: -0.015em;
+}
+
+.hero h1,
+.hero-copy h1,
+.hero-content h2 {
+  font-family: var(--banner-font);
+  font-weight: var(--weight-banner);
+  letter-spacing: -0.018em;
+}
+
+.section-title h2,
+.section-heading h2,
+.studio-head h2,
+.account-hero h2,
+.modal-content-pad h2,
+.detail-dialog .dialog-head h2 {
+  font-family: var(--title-font);
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+.hero-content h3,
+.panel-head h3 {
+  font-family: var(--title-font);
+  font-weight: 540;
+  letter-spacing: -0.012em;
+}
+
+.page-heading span,
+.hero p,
+.hero-copy p,
+.hero-content p,
+.section-heading p,
+.section-meta,
+.panel-head p,
+.card-meta,
+.task-meta,
+.tiny {
+  font-weight: var(--weight-copy);
+}
+
+.view-switch button,
+.filter-chip,
+.tag-choice,
+.feature-picker-button,
+.primary-button,
+.secondary-button,
+.generate-button,
+.btn,
+.btn-sm,
+.chip,
+.segmented button,
+.canvas-v35-mode-tabs button {
+  font-weight: var(--weight-control);
+}
+
+.view-switch button.active,
+.filter-chip.active,
+.primary-button,
+.generate-button,
+.segmented button.active,
+.canvas-v35-mode-tabs button.is-active {
+  font-weight: var(--weight-active);
+}
+
+.eyebrow,
+.section-title small,
+.section-kicker,
+.studio-head small,
+.feature-picker-group,
+.nav-group-title,
+.tool-section-label,
+.command-palette h2,
+.immersive-entry-copy small {
+  font-weight: var(--weight-active);
+}
+
+.card-type,
+.use-link,
+.canvas-basket-count,
+.nav-badge {
+  font-weight: var(--weight-active);
+}
+
+.card-body h3,
+.control-title strong,
+.upload-zone strong,
+.pack-copy b,
+.selected-reference strong,
+.workspace-copy strong,
+.account-copy strong,
+.field-label,
+.choice-card strong,
+.quick-copy strong,
+.work-card-title strong,
+.prompt-card-body h3,
+.tool-item strong,
+.task-info h3,
+.script-card strong,
+.info-card h3,
+.config-card h3,
+.account-menu-item strong,
+.toast strong,
+.immersive-entry-copy strong,
+.canvas-node-head,
+.canvas-pro-node-head {
+  font-weight: var(--weight-label);
+}
+
+/* 左侧导航：常态更轻，选中态只用中等字重，不再靠粗黑制造层级。 */
+.nav-link,
+.nav-label {
+  font-weight: 400;
+}
+
+.nav-link.active,
+.nav-link.active .nav-label {
+  font-weight: var(--weight-active);
+}
+
+.step strong,
+.admin-table th,
+.ledger-table th,
+.theme-menu b,
+.account-menu-head h2,
+.admin-tabs-head strong {
+  font-weight: var(--weight-label);
+}
+
+.summary-stat strong,
+.metric-card strong {
+  font-weight: var(--weight-display);
+}
+
+.canvas-reference-note strong {
+  font-weight: 500;
+}
+
+@media (max-width: 520px) {
+  body {
+    font-weight: 400;
+  }
+}

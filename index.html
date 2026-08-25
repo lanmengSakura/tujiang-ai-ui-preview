@@ -3,14 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="图匠AI UI视觉设计实验室公开交互预览：视觉工作台、沉浸画廊、AI画布与全套创作流程。">
-  <meta name="theme-color" content="#f5f2ec">
-  <meta property="og:title" content="图匠AI · UI视觉设计实验室">
-  <meta property="og:description" content="图片优先的AI视觉创作工作台与沉浸式灵感画廊。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lanmengsakura.github.io/tujiang-ai-ui-preview/">
-  <link rel="icon" href="favicon.png" type="image/png">
-  <title>图匠AI · UI视觉设计实验室</title>
+  <link rel="icon" href="data:,">
+  <title>图匠AI · AI 画布参考编排 v35.9 Banner 圆黑标题</title>
   <style>
     :root {
       --paper: #f5f2ec;
@@ -4448,9 +4442,11 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/tujiang-ui-full-v34-siri-orb-visible-motion/features.css">
-  <link rel="stylesheet" href="assets/tujiang-ui-full-v34-siri-orb-visible-motion/immersive-gallery.css">
-  <link rel="stylesheet" href="assets/tujiang-ui-full-v34-siri-orb-visible-motion/home-flow.css?v=34.18">
+  <link rel="stylesheet" href="assets/tujiang-ui-full-v35-canvas-reference-workflow/features.css?v=35.6">
+  <link rel="stylesheet" href="assets/tujiang-ui-full-v35-canvas-reference-workflow/immersive-gallery.css">
+  <link rel="stylesheet" href="assets/tujiang-ui-full-v35-canvas-reference-workflow/home-flow.css?v=34.18">
+  <link rel="stylesheet" href="assets/tujiang-ui-full-v35-canvas-reference-workflow/canvas-basket-panel-v35.css?v=35.0">
+  <link rel="stylesheet" href="assets/tujiang-ui-full-v35-canvas-reference-workflow/typography-v35.css?v=35.9">
 </head>
 <body>
   <div class="app panel-hidden" id="app" data-layout="editorial" data-home-layout="masonry" data-theme="orange">
@@ -4585,7 +4581,7 @@
             <button class="header-settings layout-menu-trigger" type="button" id="layoutMenuTrigger" aria-label="切换页面布局" aria-controls="layoutMenu" aria-haspopup="menu" aria-expanded="false" title="页面布局">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6.5V12H4zM13.5 5.5H20V9h-6.5zM13.5 12H20v6.5h-6.5zM4 15h6.5v3.5H4z"/></svg>
             </button>
-            <button class="header-settings canvas-basket-trigger" type="button" id="canvasBasketTrigger" data-feature-route="canvas" aria-label="打开 AI 画布，当前 0 张图片" title="AI 画布篮">
+            <button class="header-settings canvas-basket-trigger" type="button" id="canvasBasketTrigger" aria-label="打开画布篮，当前 0 张图片" aria-controls="canvasBasketLayer" aria-expanded="false" aria-haspopup="dialog" title="画布篮">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="13" rx="2"/><circle cx="8" cy="9" r="1.3"/><path d="m5.5 15 3.2-3.2 2.5 2.5 1.7-1.7 2.1 2.1M18.5 13.5v7M15 17h7"/></svg>
               <span class="canvas-basket-count" id="canvasBasketCount" aria-hidden="true">0</span>
             </button>
@@ -4594,7 +4590,7 @@
               <svg class="appearance-icon appearance-icon-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
             </button>
             <button class="avatar" type="button" id="accountMenuTrigger" aria-label="打开示例用户菜单" aria-controls="accountMenu" aria-haspopup="menu" aria-expanded="false" title="图匠创作者">
-            <img class="account-avatar-image" src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/account-anime-avatar.png" alt="二次元示例用户头像">
+            <img class="account-avatar-image" src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/account-anime-avatar.png" alt="二次元示例用户头像">
             </button>
 
             <div class="layout-menu" id="layoutMenu" role="menu" aria-label="页面布局" hidden>
@@ -4614,7 +4610,7 @@
 
             <div class="account-menu" id="accountMenu" role="menu" aria-label="账号菜单" hidden>
               <div class="account-menu-head">
-            <img class="account-menu-avatar" src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/account-anime-avatar.png" alt="">
+            <img class="account-menu-avatar" src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/account-anime-avatar.png" alt="">
                 <span><strong>图匠创作者</strong><small>示例账号 · 积分 --</small></span>
               </div>
               <button class="account-menu-item" type="button" role="menuitem" data-feature-route="wallet">
@@ -4976,7 +4972,7 @@
 
       <button class="immersive-float-orb" type="button" id="immersiveFloatEntry" data-immersive-trigger aria-label="进入沉浸画廊，滚轮穿行并使用左右键同层换位">
         <span class="immersive-orb-visual" aria-hidden="true">
-          <img class="immersive-orb-art" id="immersiveOrbArt" src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-static-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-day-alpha-rerender-v1.png?v=34.20" data-animated-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-day-static-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-day-alpha-rerender-v1.png?v=34.20" data-day-animated-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-night-static-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-static-v34.png?v=34.20" data-night-animated-src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/images/immersive-siri-orb-visible-loop-v34.webp?v=34.20" data-force-motion="true" data-orb-appearance="day" alt="">
+          <img class="immersive-orb-art" id="immersiveOrbArt" src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-static-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-day-alpha-rerender-v1.png?v=34.20" data-animated-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-day-static-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-day-alpha-rerender-v1.png?v=34.20" data-day-animated-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-day-alpha-rerender-loop-v1.webp?v=34.20" data-night-static-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-static-v34.png?v=34.20" data-night-animated-src="assets/tujiang-ui-full-v35-canvas-reference-workflow/images/immersive-siri-orb-visible-loop-v34.webp?v=34.20" data-force-motion="true" data-orb-appearance="day" alt="">
         </span>
         <span class="immersive-orb-tooltip">
           <small>IMMERSIVE GALLERY</small>
@@ -4989,6 +4985,60 @@
     <main class="feature-workspace" id="featureWorkspace" hidden aria-live="polite">
       <iframe class="feature-frame" id="featureFrame" title="图匠AI 功能工作区"></iframe>
     </main>
+
+    <div class="canvas-basket-layer" id="canvasBasketLayer" hidden>
+      <button class="canvas-basket-backdrop" id="canvasBasketBackdrop" type="button" aria-label="关闭画布篮"></button>
+      <aside class="canvas-basket-panel" id="canvasBasketPanel" role="dialog" aria-modal="true" aria-labelledby="canvasBasketTitle" tabindex="-1">
+        <header class="canvas-basket-head">
+          <div>
+            <small>CANVAS BASKET</small>
+            <h2 id="canvasBasketTitle">画布篮</h2>
+            <p>先整理灵感，再进入 AI 画布决定它们如何参与生成。</p>
+          </div>
+          <button class="canvas-basket-close" id="canvasBasketClose" type="button" aria-label="关闭画布篮">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+
+        <section class="canvas-basket-summary" aria-label="本次参考图片统计">
+          <div class="canvas-basket-collage" id="canvasBasketCollage" aria-hidden="true"></div>
+          <div class="canvas-basket-summary-copy">
+            <span>本次参考</span>
+            <strong><b id="canvasBasketSelectedCount">0</b><i>/ 8</i></strong>
+            <small id="canvasBasketTotalText">篮中暂无图片</small>
+          </div>
+          <span class="canvas-basket-ready" id="canvasBasketReady"><i></i>等待选择</span>
+        </section>
+
+        <div class="canvas-basket-tools">
+          <button type="button" id="canvasBasketSelectAll">选择前 8 张</button>
+          <span>生成任务最多读取 8 张，篮中其他图片会继续保留。</span>
+          <button class="canvas-basket-clear" type="button" id="canvasBasketClear">清空</button>
+        </div>
+
+        <div class="canvas-basket-scroll">
+          <div class="canvas-basket-grid" id="canvasBasketGrid"></div>
+          <div class="canvas-basket-empty" id="canvasBasketEmpty" hidden>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="13" rx="2"/><circle cx="8" cy="9" r="1.3"/><path d="m5.5 15 3.2-3.2 2.5 2.5 1.7-1.7 2.1 2.1M18.5 13.5v7M15 17h7"/></svg>
+            </span>
+            <strong>画布篮还是空的</strong>
+            <p>在首页或沉浸画廊点击“加入画布”，喜欢的作品会先收进这里。</p>
+          </div>
+        </div>
+
+        <footer class="canvas-basket-footer">
+          <div>
+            <strong id="canvasBasketFooterTitle">尚未选择参考图</strong>
+            <span>下一步可选择并列参考，或在位置画板中编排主体。</span>
+          </div>
+          <button class="canvas-basket-compose" id="canvasBasketCompose" type="button" data-feature-route="canvas" disabled>
+            <span>编排所选图片</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg>
+          </button>
+        </footer>
+      </aside>
+    </div>
 
     <button class="studio-scrim" type="button" id="creatorScrim" aria-label="关闭快速创作" aria-hidden="true" tabindex="-1" inert></button>
 
@@ -6065,9 +6115,10 @@
       });
     })();
   </script>
-  <script src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/canvas-basket.js"></script>
-  <script src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/home-flow.js?v=34.19"></script>
-  <script src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/features.js"></script>
-  <script src="assets/tujiang-ui-full-v34-siri-orb-visible-motion/immersive-gallery.js?v=34.11"></script>
+  <script src="assets/tujiang-ui-full-v35-canvas-reference-workflow/canvas-basket.js"></script>
+  <script src="assets/tujiang-ui-full-v35-canvas-reference-workflow/home-flow.js?v=34.19"></script>
+  <script src="assets/tujiang-ui-full-v35-canvas-reference-workflow/features.js?v=35.8"></script>
+  <script src="assets/tujiang-ui-full-v35-canvas-reference-workflow/immersive-gallery.js?v=34.11"></script>
+  <script src="assets/tujiang-ui-full-v35-canvas-reference-workflow/canvas-basket-panel-v35.js?v=35.0"></script>
 </body>
 </html>
