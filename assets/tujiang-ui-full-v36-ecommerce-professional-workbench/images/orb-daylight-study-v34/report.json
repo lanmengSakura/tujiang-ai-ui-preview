@@ -1,0 +1,82 @@
+{
+  "purpose": "Day-mode white-glass Siri orb visual study only; no production source swap yet.",
+  "sourceRepository": "https://github.com/LerSent001/orb",
+  "sourceCommit": "fbf6eb81ad85e1125ed62027769bcfefc01d3613",
+  "results": [
+    {
+      "id": "a-pearl",
+      "label": "A · 珍珠白玻璃",
+      "recommended": true,
+      "params": {
+        "shade": "0.26",
+        "exposure": "1.38",
+        "sheen": "0.08",
+        "gloss": "0.65",
+        "glassOpacity": "0.92",
+        "shellMidAlpha": "0.28",
+        "shellEdgeAlpha": "0.18",
+        "shellInner": "#FFFFFF",
+        "shellMid": "#DCE8F6",
+        "shellEdge": "#A8B8CE",
+        "sheenColor": "#FFFFFF",
+        "specColor": "#E7EEF8",
+        "canvasColor": "#EEF2F8",
+        "glowColor": "#8E7CFF"
+      },
+      "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&preview=orb&text=Thinking...&speed=0.82&radius=0.64&contourDeform=0&zoom=0.56&warp=2.05&ridgeAmt=0.59&sharp=2.2&bandDensity=2&metalDepth=0.25&metalRoughness=0.22&chromaticShift=0.42&metalScale=0.77&metalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&edgeSoftness=0.005&edgeGlow=0&colorA=%23FFD34D&colorB=%2348E7FF&colorC=%23FF4FC3&colorD=%23744CFF&highlightColor=%23FFFFFF&shade=0.26&exposure=1.38&sheen=0.08&gloss=0.65&glassOpacity=0.92&shellMidAlpha=0.28&shellEdgeAlpha=0.18&shellInner=%23FFFFFF&shellMid=%23DCE8F6&shellEdge=%23A8B8CE&sheenColor=%23FFFFFF&specColor=%23E7EEF8&canvasColor=%23EEF2F8&glowColor=%238E7CFF",
+      "outputPath": "E:\\tujiangAI\\assets\\tujiang-ui-full-v35-canvas-reference-workflow\\images\\orb-daylight-study-v34\\a-pearl.png",
+      "bytes": 181770,
+      "issues": []
+    },
+    {
+      "id": "b-crystal",
+      "label": "B · 冰晶白玻璃",
+      "recommended": false,
+      "params": {
+        "shade": "0.42",
+        "exposure": "1.16",
+        "sheen": "0.18",
+        "gloss": "0.58",
+        "glassOpacity": "0.82",
+        "shellMidAlpha": "0.35",
+        "shellEdgeAlpha": "0.22",
+        "shellInner": "#FFFFFF",
+        "shellMid": "#C8DCF3",
+        "shellEdge": "#7E93AF",
+        "sheenColor": "#FFFFFF",
+        "specColor": "#D9E6F5",
+        "canvasColor": "#F8FAFD",
+        "glowColor": "#70A7FF"
+      },
+      "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&preview=orb&text=Thinking...&speed=0.82&radius=0.64&contourDeform=0&zoom=0.56&warp=2.05&ridgeAmt=0.59&sharp=2.2&bandDensity=2&metalDepth=0.25&metalRoughness=0.22&chromaticShift=0.42&metalScale=0.77&metalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&edgeSoftness=0.005&edgeGlow=0&colorA=%23FFD34D&colorB=%2348E7FF&colorC=%23FF4FC3&colorD=%23744CFF&highlightColor=%23FFFFFF&shade=0.42&exposure=1.16&sheen=0.18&gloss=0.58&glassOpacity=0.82&shellMidAlpha=0.35&shellEdgeAlpha=0.22&shellInner=%23FFFFFF&shellMid=%23C8DCF3&shellEdge=%237E93AF&sheenColor=%23FFFFFF&specColor=%23D9E6F5&canvasColor=%23F8FAFD&glowColor=%2370A7FF",
+      "outputPath": "E:\\tujiangAI\\assets\\tujiang-ui-full-v35-canvas-reference-workflow\\images\\orb-daylight-study-v34\\b-crystal.png",
+      "bytes": 169324,
+      "issues": []
+    },
+    {
+      "id": "c-porcelain",
+      "label": "C · 暖瓷白玻璃",
+      "recommended": false,
+      "params": {
+        "shade": "0.34",
+        "exposure": "1.22",
+        "sheen": "0.05",
+        "gloss": "0.48",
+        "glassOpacity": "0.96",
+        "shellMidAlpha": "0.22",
+        "shellEdgeAlpha": "0.16",
+        "shellInner": "#FFFDF9",
+        "shellMid": "#E8E0D8",
+        "shellEdge": "#9DA4B2",
+        "sheenColor": "#FFFDF9",
+        "specColor": "#EBE4DE",
+        "canvasColor": "#F3EFEA",
+        "glowColor": "#C18CFF"
+      },
+      "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&preview=orb&text=Thinking...&speed=0.82&radius=0.64&contourDeform=0&zoom=0.56&warp=2.05&ridgeAmt=0.59&sharp=2.2&bandDensity=2&metalDepth=0.25&metalRoughness=0.22&chromaticShift=0.42&metalScale=0.77&metalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&edgeSoftness=0.005&edgeGlow=0&colorA=%23FFD34D&colorB=%2348E7FF&colorC=%23FF4FC3&colorD=%23744CFF&highlightColor=%23FFFFFF&shade=0.34&exposure=1.22&sheen=0.05&gloss=0.48&glassOpacity=0.96&shellMidAlpha=0.22&shellEdgeAlpha=0.16&shellInner=%23FFFDF9&shellMid=%23E8E0D8&shellEdge=%239DA4B2&sheenColor=%23FFFDF9&specColor=%23EBE4DE&canvasColor=%23F3EFEA&glowColor=%23C18CFF",
+      "outputPath": "E:\\tujiangAI\\assets\\tujiang-ui-full-v35-canvas-reference-workflow\\images\\orb-daylight-study-v34\\c-porcelain.png",
+      "bytes": 155723,
+      "issues": []
+    }
+  ]
+}
