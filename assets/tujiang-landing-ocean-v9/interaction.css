@@ -1,0 +1,3 @@
+/* A small discoverability cue only; no overlay or mouse-following creature. */
+body.ocean-can-touch { cursor: pointer; }
+body.is-paused { cursor: auto; }

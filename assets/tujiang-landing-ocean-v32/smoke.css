@@ -1,0 +1,11 @@
+/* V32: preserve the low haze, let kelp and rays keep the foreground. */
+.wispy-smoke:not(.wispy-smoke--left):not(.wispy-smoke--right):not(.wispy-smoke--far):not(.wispy-smoke--near){
+  opacity:.80;filter:blur(1px);
+  mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 10%,rgba(0,0,0,.75) 25%,#000 38%,#000 76%,rgba(0,0,0,.35) 90%,transparent);
+}
+.wispy-smoke.wispy-smoke--near{opacity:.28;filter:blur(1.7px)}
+@media(max-width:800px){
+ .wispy-smoke:not(.wispy-smoke--left):not(.wispy-smoke--right):not(.wispy-smoke--far):not(.wispy-smoke--near){opacity:.55}
+ .wispy-smoke.wispy-smoke--near{opacity:.20}
+}
+@media(max-width:480px){.wispy-smoke.wispy-smoke--near{opacity:.16}}

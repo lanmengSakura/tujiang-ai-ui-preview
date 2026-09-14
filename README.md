@@ -4,6 +4,10 @@
 
 ## 在线体验
 
+[打开海洋首页 V32](https://lanmengsakura.github.io/tujiang-ai-ui-preview/landing.html)
+
+点云鲸鱼、鱼群与水母默认游动，点击可散开并回聚；右侧六幅横竖作品可用滚轮穿行。首页“进入图匠”直接进入下方工作台，不先要求注册。原工作台及带 #ecommerce 等路由的分享链接保持不变。
+
 [打开图匠AI UI视觉预览](https://lanmengsakura.github.io/tujiang-ai-ui-preview/)
 
 [直接体验电商套图专业工作台](https://lanmengsakura.github.io/tujiang-ai-ui-preview/#ecommerce)
@@ -12,8 +16,9 @@
 
 ## 当前快照
 
-- 版本：v36.0
-- 入口：`index.html`
+- 版本：海洋首页 V32 + 工作台 v36.0
+- 首页入口：`landing.html`（固定快照：`tujiang-landing-ocean-v32.html`）
+- 工作台入口：`index.html`
 - 发布用途：作品集候选与交互演示
 - 源码状态：完整开发仓库保持私有
 

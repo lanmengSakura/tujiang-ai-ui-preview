@@ -1,0 +1,187 @@
+{
+  "version": "ocean-v32",
+  "entry": "landing.html",
+  "workbench": "index.html#home",
+  "files": [
+    {
+      "path": "assets/tujiang-brand/tujiang-logo-from-live-ui.png",
+      "bytes": 1807,
+      "sha256": "f48b3b3b28bfd762d2071aa6e942dd3946b48432e504f287e24fa2303ce4054b"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v0/landing.css",
+      "bytes": 13920,
+      "sha256": "fe8d7930205c08c762a67a9bb35a0d0fb2beb38b6657685b9f7a9916c7fa10bf"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v11/background.css",
+      "bytes": 5427,
+      "sha256": "d6363ca3b599f29cb3ddb7823c7d804aa9e3bfe0b82bf9c9878d1ce29d9205d3"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v12/copy.css",
+      "bytes": 670,
+      "sha256": "a70e2971f3bc90053fe262b075e6efc2dd2ec75bb835638567f255d359edc5db"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v13/hero.css",
+      "bytes": 6412,
+      "sha256": "b86b35d2a68f2a9a22f8515cd102f5688ab08a806b6fefd1f899d7f19525f39f"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v17/sketch.css",
+      "bytes": 1804,
+      "sha256": "1d4b4ff1cfe440091c401897a797778417db80afacaabfc4acf0da610d0a9d44"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v18/sketch.css",
+      "bytes": 448,
+      "sha256": "83064a0bdd319a3bbe6d97aa9b4dc25f017d973d7d5112224e9975ccc85fb07d"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v19/sketch.css",
+      "bytes": 403,
+      "sha256": "cd887905481425c47fd367d4999f5f50007d83b99f8c09550eb3b6fdcc758158"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v20/sketch.css",
+      "bytes": 461,
+      "sha256": "704701ac5cbd285d788379e6a85f59aa7562c3cdc86a094606e77795955ec1c8"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v25/ripple.css",
+      "bytes": 1056,
+      "sha256": "67636de17e2993c154cc3b404a96209a4c4386d52895223d0cdffc7bdb23a17a"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v25/ripple.js",
+      "bytes": 11531,
+      "sha256": "1bd4f7576b30f56cad07a5535e44971b814c60804bde88681fe292dee090b9f4"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v27/smoke.css",
+      "bytes": 1911,
+      "sha256": "7ff65fcffa2dad67bb7e6d2a59639f423dc4eb3eabc65758301389bd9fef835c"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v28/copy.css",
+      "bytes": 1908,
+      "sha256": "3ad2c26bf2a6821f66f3ec32a1720de556624d63cf76854179de89ff372942a7"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v28/copy.js",
+      "bytes": 5366,
+      "sha256": "49e8fd68236cc6712654bef66d4e13dd077ac4c8c63abb4dd002a56d5f6ef66c"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v29/placement.css",
+      "bytes": 547,
+      "sha256": "c475ae4a31463307e7003bcc5d942f382642d4205b3a39eb66e952b88871289a"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/01-amber-gateway.webp",
+      "bytes": 335096,
+      "sha256": "7c128f404f3d45c6b194e4d0f137969eda2fd95c8b727eb19b3b8e13d5c4af29"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/02-blue-orbit.webp",
+      "bytes": 375188,
+      "sha256": "e080744ac6364b9c89139bb9275fa756765ce2dca1c6b7a9e9732672aa96c77b"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/03-prismatic-bloom.webp",
+      "bytes": 446180,
+      "sha256": "e8a726e23247424a2d3fb5de5be7621480c5b282483902eaf375f45aae0e5dd6"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/04-emerald-isles.webp",
+      "bytes": 467432,
+      "sha256": "547991fa0c1f555fc9599b59663fd174fca7e8d3f8ba36e22c49957932581a4b"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/05-pearl-stair.webp",
+      "bytes": 258074,
+      "sha256": "36e64a3baea485003b9e54051f9ea1e77003095a5972339ca2b5b2ed3abc8884"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/06-scarlet-eclipse.webp",
+      "bytes": 207650,
+      "sha256": "2f95795fc7662e052b8feeadf05a3df743af9bc29d75c1cae3b7bfaacdb376bc"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/gallery.css",
+      "bytes": 821,
+      "sha256": "5d8cbadcdb5a985306fbacfe5ede0f2b863ac63e64745985886c1627bdd90b80"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v30/gallery.js",
+      "bytes": 5853,
+      "sha256": "fffb113ee36b4c7e61b6be89e5c9818958d388d47755a265e97b7e4506a63f48"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v32/button.css",
+      "bytes": 312,
+      "sha256": "2412fad81f959e1c169478005793f44d74259671b20ffdb267f9240cdd1ffd94"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v32/ocean-geometry.js",
+      "bytes": 16510,
+      "sha256": "eaba7b264da25996592aaea84061160be783302fc35116d4727817b4533d38bf"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v32/ocean-scene.js",
+      "bytes": 45493,
+      "sha256": "00a2de6617ee299956a30e7cce7689363d0aea16bf2c135cda8035d57034cc28"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v32/smoke.css",
+      "bytes": 683,
+      "sha256": "803b2070f3b1d3d298acab339bd675fae2770429394412054dbcf57009e2d7c7"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v32/smoke.js",
+      "bytes": 10040,
+      "sha256": "2a819b726c1cb8aae4ef663f10c03284f7e106267a2fea4ea9c312a73c194e67"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v5/gallery.css",
+      "bytes": 1880,
+      "sha256": "94dce8af121ba9b0552595d7afe18932d9f4905fc084aff2c90fd1a2ab9e445a"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v5/scene.css",
+      "bytes": 2545,
+      "sha256": "71e85cc09071e95d7ec187b415a361863bf1ab2fdfaa148882ff6703898ae5d4"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v9/interaction.css",
+      "bytes": 155,
+      "sha256": "d0e1396fdef063ca4f0745cb9ce2ac3ac0a7ab2575d78ae68bf51cb44fcf4f11"
+    },
+    {
+      "path": "assets/tujiang-landing-ocean-v9/ocean-interaction.js",
+      "bytes": 2307,
+      "sha256": "3419b46bc32b22f9fca1c501d4ae9e79742373b27106e32e2ba77e387a432e13"
+    },
+    {
+      "path": "assets/tujiang-ui-full-v36-ecommerce-professional-workbench/fonts/NotoSansSC-Variable.woff2",
+      "bytes": 255776,
+      "sha256": "e24f5f7069a0628c5c791b713c2c907c8c4edc0778b11854a769b15576422dab"
+    },
+    {
+      "path": "assets/tujiang-ui-full-v36-ecommerce-professional-workbench/fonts/TujiangChillRoundBanner-Medium-GB2312.woff2",
+      "bytes": 1345992,
+      "sha256": "b7ed4832c3b484f8f45579153217fd28234731494333a362393bc3437421c85f"
+    },
+    {
+      "path": "landing.html",
+      "bytes": 14701,
+      "sha256": "675fdff349ca03a5f605c771a56db16136511f8fe7c96112e48bc906ee58d453"
+    },
+    {
+      "path": "tujiang-landing-ocean-v32.html",
+      "bytes": 14701,
+      "sha256": "675fdff349ca03a5f605c771a56db16136511f8fe7c96112e48bc906ee58d453"
+    }
+  ]
+}

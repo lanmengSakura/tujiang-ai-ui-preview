@@ -1,0 +1,17 @@
+/* Mixed native aspect ratios: no crop, no decorative texture over the art. */
+.gallery-demo{--flight-card-width:clamp(170px,14.2vw,280px)}
+.gallery-demo .art-plane{
+  --art-scale:1;
+  width:min(calc(var(--flight-card-width) * var(--art-scale)),calc(34cqw * var(--art-scale)));
+  aspect-ratio:2/3;
+  background:#071423;
+}
+.gallery-demo .art-plane--landscape{
+  width:min(calc(var(--flight-card-width) * 1.30 * var(--art-scale)),calc(46cqw * var(--art-scale)));
+  aspect-ratio:3/2;
+}
+.gallery-demo .art-plane:nth-child(3){--art-scale:.84}
+.gallery-demo .art-plane:nth-child(4){--art-scale:.98}
+.gallery-demo .art-plane:nth-child(5){--art-scale:.82}
+.gallery-demo .art-plane:nth-child(6){--art-scale:.90}
+.gallery-demo .art-plane img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;mix-blend-mode:normal}
