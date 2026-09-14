@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#010307">
+  <meta name="description" content="图匠 AI，一站式 AI 视觉创作工作台。沉浸画廊发现灵感，AI 画布自由创作，电商主图与详情图成套生成。无需注册，即可先浏览工作台。">
+  <title>图匠 AI — 巨鲸光域 · v33 透明柔化兼容</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/tujiang-landing-ocean-v30/01-amber-gateway.webp" as="image">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v0/landing.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v5/scene.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v5/gallery.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v11/background.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v12/copy.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v13/hero.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v17/sketch.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v18/sketch.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v19/sketch.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v20/sketch.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v25/ripple.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v27/smoke.css">
+  <script defer src="assets/tujiang-landing-ocean-v32/smoke.js"></script>
+  <script defer src="assets/tujiang-landing-ocean-v32/ocean-geometry.js"></script>
+  <script defer src="assets/tujiang-landing-ocean-v32/ocean-scene.js"></script>
+  <script defer src="assets/tujiang-landing-ocean-v30/gallery.js"></script>
+  <script defer src="assets/tujiang-landing-ocean-v9/ocean-interaction.js"></script>
+  <script defer src="assets/tujiang-landing-ocean-v25/ripple.js"></script>
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v9/interaction.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v28/copy.css">
+  <script defer src="assets/tujiang-landing-ocean-v28/copy.js"></script>
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v29/placement.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v30/gallery.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v32/smoke.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v32/button.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v33/compat.css">
+</head>
+<body class="motion-enabled">
+  <a class="skip-link" href="#explore">进入主要内容</a>
+  <div class="ocean" aria-hidden="true">
+    <div class="water-ripple"><canvas id="water-ripple-canvas" aria-hidden="true"></canvas></div>
+    <div class="seabed-caustics"><canvas id="seabed-caustics-canvas" aria-hidden="true"></canvas></div>
+    <div class="wispy-smoke" aria-hidden="true"><canvas id="wispy-smoke-canvas"></canvas></div>
+    <div class="wispy-smoke wispy-smoke--left" aria-hidden="true"><canvas id="wispy-smoke-left-canvas"></canvas></div>
+    <div class="wispy-smoke wispy-smoke--right" aria-hidden="true"><canvas id="wispy-smoke-right-canvas"></canvas></div>
+    <div class="wispy-smoke wispy-smoke--far" aria-hidden="true"><canvas id="wispy-smoke-far-canvas"></canvas></div>
+    <div class="wispy-smoke wispy-smoke--near" aria-hidden="true"><canvas id="wispy-smoke-near-canvas"></canvas></div>
+    <div class="water-light">
+      <span class="water-light__veil"></span>
+      <span class="water-light__rays"></span>
+      <span class="water-light__shimmer"></span>
+    </div>
+    <!-- Editable contour drawing, based on the approved simplified reference. -->
+    <div class="seabed-sketch" aria-hidden="true">
+      <div class="seabed-edge seabed-edge--left seabed-baked">
+<img class="seabed-baked-layer contour-kelp contour-kelp--blue" src="assets/tujiang-landing-ocean-v33/left-blue.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--violet" src="assets/tujiang-landing-ocean-v33/left-violet.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--short" src="assets/tujiang-landing-ocean-v33/left-short.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer" src="assets/tujiang-landing-ocean-v33/left-floor.png" width="1120" height="880" alt="" draggable="false">
+</div>
+      <div class="seabed-edge seabed-edge--right seabed-baked">
+<img class="seabed-baked-layer contour-kelp contour-kelp--blue" src="assets/tujiang-landing-ocean-v33/right-blue.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--violet" src="assets/tujiang-landing-ocean-v33/right-violet.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--short" src="assets/tujiang-landing-ocean-v33/right-short.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer" src="assets/tujiang-landing-ocean-v33/right-floor.png" width="1120" height="880" alt="" draggable="false">
+</div>
+    </div>
+    <canvas id="ocean-canvas"></canvas>
+    <div class="ocean-vignette"></div>
+    <div class="water-grain"></div>
+  </div>
+  <div class="landing-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html#home" aria-label="图匠 AI，进入工作台">
+        <img src="assets/tujiang-landing-ocean-v33/logo-white-alpha.png" width="112" height="58" alt="图匠 AI TUJIANG">
+      </a>
+      <nav class="header-nav" aria-label="探索图匠功能">
+        <a href="index.html#home">沉浸画廊</a>
+        <a href="index.html#canvas">AI 画布</a>
+        <a href="index.html#ecommerce">电商套图</a>
+      </nav>
+    </header>
+
+    <main id="explore" class="hero">
+      <section class="hero-copy" aria-labelledby="hero-title">
+        <p class="eyebrow">TUJIANG AI</p>
+        <h1 id="hero-title">发现灵感<br><em>用 AI 创作成图</em></h1>
+        <p class="hero-description">灵感画廊 <span class="feature-separator">·</span> AI 无限画布 <span class="feature-separator">·</span> 电商套图</p>
+        <div class="hero-action">
+          <a class="enter-button" href="index.html#home">
+            <span>进入图匠</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="guest-note">直接体验</span>
+        </div>
+        <p class="fish-interaction-hint" id="fish-interaction-hint" aria-label="点击鱼群交互">
+          <svg class="hint-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 12 10-6 1-3 6Z"/></svg>
+          <span class="hint-characters" aria-hidden="true"><span class="hint-character">点</span><span class="hint-character">击</span><span class="hint-character">鱼</span><span class="hint-character">群</span><span class="hint-character">交</span><span class="hint-character">互</span></span>
+        </p>
+      </section>
+
+      <section class="gallery-demo" id="gallery-demo" role="region" aria-label="灵感穿行作品演示" aria-describedby="gallery-wheel-hint" tabindex="0">
+        <div class="gallery-stage" id="gallery-stage">
+          <div class="flight-world" id="flight-world">
+            <figure class="art-plane art-plane--portrait" data-art="01-amber-gateway">
+              <img src="assets/tujiang-landing-ocean-v30/01-amber-gateway.webp" alt="曜石之门" width="1024" height="1536" draggable="false" fetchpriority="high">
+            </figure>
+            <figure class="art-plane art-plane--landscape" data-art="02-blue-orbit">
+              <img src="assets/tujiang-landing-ocean-v30/02-blue-orbit.webp" alt="冰海星环" width="1536" height="1024" draggable="false">
+            </figure>
+            <figure class="art-plane art-plane--portrait" data-art="03-prismatic-bloom">
+              <img src="assets/tujiang-landing-ocean-v30/03-prismatic-bloom.webp" alt="琉璃花境" width="1024" height="1536" draggable="false">
+            </figure>
+            <figure class="art-plane art-plane--landscape" data-art="04-emerald-isles">
+              <img src="assets/tujiang-landing-ocean-v30/04-emerald-isles.webp" alt="翡翠浮岛" width="1536" height="1024" draggable="false">
+            </figure>
+            <figure class="art-plane art-plane--portrait" data-art="05-pearl-stair">
+              <img src="assets/tujiang-landing-ocean-v30/05-pearl-stair.webp" alt="白金天阶" width="1024" height="1536" draggable="false">
+            </figure>
+            <figure class="art-plane art-plane--landscape" data-art="06-scarlet-eclipse">
+              <img src="assets/tujiang-landing-ocean-v30/06-scarlet-eclipse.webp" alt="赤月静海" width="1536" height="1024" draggable="false">
+            </figure>
+          </div>
+        </div>
+        <p class="gallery-wheel-hint" id="gallery-wheel-hint"><svg class="hint-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="17" rx="5"/><path d="M12 7v4"/></svg><span class="wheel-label">滚轮穿行</span><span class="touch-label">左右轻滑穿行</span></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-path ocean-signature"><span>灵感，自有生命</span><i>·</i><span>让想象漫游</span></p>
+      <div class="footer-right"><span class="sound-note" id="motion-note">海洋正在呼吸</span><button class="motion-toggle" id="motion-toggle" type="button" aria-label="关闭页面动画" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><span id="motion-label">关闭动画</span></button></div>
+    </footer>
+  </div>
+  <noscript><p class="noscript-note">动态演示需要 JavaScript。你仍可通过“进入图匠”浏览工作台。</p></noscript>
+</body>
+</html>

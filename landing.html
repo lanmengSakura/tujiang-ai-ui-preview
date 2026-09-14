@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#010307">
   <meta name="description" content="图匠 AI，一站式 AI 视觉创作工作台。沉浸画廊发现灵感，AI 画布自由创作，电商主图与详情图成套生成。无需注册，即可先浏览工作台。">
-  <title>图匠 AI — 巨鲸光域 · v32 薄雾退后</title>
+  <title>图匠 AI — 巨鲸光域 · v33 透明柔化兼容</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/tujiang-landing-ocean-v30/01-amber-gateway.webp" as="image">
   <link rel="stylesheet" href="assets/tujiang-landing-ocean-v0/landing.css">
@@ -33,9 +33,9 @@
   <link rel="stylesheet" href="assets/tujiang-landing-ocean-v30/gallery.css">
   <link rel="stylesheet" href="assets/tujiang-landing-ocean-v32/smoke.css">
   <link rel="stylesheet" href="assets/tujiang-landing-ocean-v32/button.css">
+  <link rel="stylesheet" href="assets/tujiang-landing-ocean-v33/compat.css">
 </head>
 <body class="motion-enabled">
-  <svg class="asset-filters" aria-hidden="true" width="0" height="0"><defs><filter id="brand-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.2126 -.7152 -.0722 0 1"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs></svg>
   <a class="skip-link" href="#explore">进入主要内容</a>
   <div class="ocean" aria-hidden="true">
     <div class="water-ripple"><canvas id="water-ripple-canvas" aria-hidden="true"></canvas></div>
@@ -52,80 +52,18 @@
     </div>
     <!-- Editable contour drawing, based on the approved simplified reference. -->
     <div class="seabed-sketch" aria-hidden="true">
-      <svg class="seabed-edge seabed-edge--left" viewBox="0 0 560 440" focusable="false">
-        <defs>
-          <linearGradient id="contour-blue" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#a4dfff"/><stop offset=".58" stop-color="#60bada"/><stop offset="1" stop-color="#86bbda"/>
-          </linearGradient>
-          <linearGradient id="contour-violet" x1="0" y1="0" x2=".7" y2="1">
-            <stop stop-color="#d2c2f1"/><stop offset="1" stop-color="#a494d0"/>
-          </linearGradient>
-          <g id="contour-shell">
-            <path d="M-7 0C-19-4-37-18-34-25Q-39-32-30-36Q-31-44-22-44Q-22-52-13-50Q-9-57-2-52Q5-58 11-51Q20-54 22-46Q31-47 31-38Q41-35 36-28Q41-20 31-16L8 0Q0 5-7 0Z"/>
-            <path d="M-6-1-30-25M-4-2-26-36M-2-2-18-44M0-2-9-48M2-2 0-50M4-2 10-47M5-1 20-41M7-1 29-31M-7 0Q0-7 8 0"/>
-          </g>
-        </defs>
-        <g class="contour-kelp contour-kelp--blue">
-          <path d="M59 411C77 368 7 354 8 310S62 247 38 198S-4 149 23 101S44 66 29 22"/>
-          <path d="M64 411C89 365 19 355 19 309S71 247 47 199S8 150 32 104S51 62 30 40"/>
-          <path class="contour-fine" d="M68 411C94 365 28 348 28 309S78 249 54 200S18 150 39 108S55 73 34 49"/>
-        </g>
-        <g class="contour-kelp contour-kelp--violet">
-          <path d="M75 412C93 382 38 330 60 285S113 220 86 179S56 139 71 108"/>
-          <path d="M80 412C108 379 47 332 69 285S123 221 95 179S58 143 68 119"/>
-          <path class="contour-fine" d="M83 410C119 372 60 329 77 287S132 223 102 181S66 152 67 133"/>
-        </g>
-        <g class="contour-kelp contour-kelp--short">
-          <path d="M82 412C131 369 66 342 106 307S139 276 145 237C129 270 101 272 92 303S112 369 82 412Z"/>
-          <path class="contour-fine" d="M84 407C122 362 78 341 113 307S137 274 141 255"/>
-          <path d="M56 411C29 395 28 379 7 364S-4 342-13 327M57 410C27 401 24 382 4 374"/>
-        </g>
-        <g class="contour-coral" transform="translate(207 431)">
-          <path d="M0 0C-5-22 4-48 4-72S7-98 2-121M-2 0C-9-30-22-48-32-68S-38-89-40-105M1-2C15-26 27-42 37-58S53-78 62-98M-8-26C-22-42-44-42-57-58S-66-76-73-83M-19-48C-34-58-45-77-47-91M5-59C20-72 26-91 30-109"/>
-          <path d="M-56-58-72-59-85-68M-44-44-59-42-70-48M-32-68-31-83-36-92M-40-96-51-101-58-109M3-94-6-107-7-120M5-108 12-116 13-124M27-92 20-102 20-113M44-69 61-72 72-81M59-72 65-85M21-34 41-39 61-52M41-39 49-51M-63-70-64-83"/>
-        </g>
-        <g class="contour-shell" transform="translate(318 437) scale(.92)">
-          <use href="#contour-shell"/>
-        </g>
-        <g class="contour-conch" transform="translate(414 437)">
-          <path d="M-15 0C-28-10-24-23-30-32S-32-43-37-50L-39-63-32-57-28-49C-20-47-22-39-15-37C-8-36-9-27-2-26C9-27 15-17 15-8L31 1Z"/>
-          <path d="M-36-53-29-56M-32-44Q-23-48-26-51M-28-35Q-17-38-19-43M-24-24Q-10-26-12-34M-22-13Q-5-12-6-26M-15 0Q6-1 6-23M1 0Q17-2 14-14M16 0Q23-4 22-7M24 1 27-3"/>
-        </g>
-        <g class="contour-ground">
-          <path d="M-20 420Q24 395 58 408T120 424Q158 418 184 432T267 436Q284 429 300 435T348 435Q376 420 408 432T475 431Q513 415 563 437"/>
-          <path d="M-10 430Q34 410 72 424T144 440M-20 448Q34 420 82 439T197 449M85 410Q126 378 155 406T184 426"/>
-          <path class="contour-fine" d="M94 410Q126 387 150 407M102 408Q124 394 142 403M455 421Q483 413 503 422M506 429Q534 421 559 430"/>
-        </g>
-      </svg>
-      <svg class="seabed-edge seabed-edge--right" viewBox="0 0 560 440" focusable="false">
-        <g class="contour-kelp contour-kelp--blue">
-          <path d="M496 411C476 373 493 354 508 324S481 278 482 242S533 196 530 153S487 111 509 73S535 39 530 16"/>
-          <path d="M501 411C483 373 503 350 516 325S491 278 491 243S542 196 539 154S496 113 518 74S537 44 532 29"/>
-          <path class="contour-fine" d="M505 411C493 374 513 350 524 326S501 278 500 244S549 199 545 154S507 111 524 80"/>
-        </g>
-        <g class="contour-kelp contour-kelp--violet">
-          <path d="M498 411C465 380 478 345 473 311S438 266 441 232S482 184 472 133"/>
-          <path d="M493 411C455 380 469 344 465 314S426 267 431 231S482 179 473 146"/>
-          <path class="contour-fine" d="M489 410C445 373 461 347 457 316S418 269 423 234S474 187 474 161"/>
-        </g>
-        <g class="contour-kelp contour-kelp--short">
-          <path d="M493 411C466 372 447 374 439 340S398 317 402 280C409 306 450 307 449 339S475 375 493 411Z"/>
-          <path d="M495 411C510 365 556 350 545 306S525 273 550 227M500 412C526 366 567 350 554 307S535 274 550 237"/>
-        </g>
-        <g class="contour-coral" transform="translate(335 429)">
-          <path d="M0 0C1-29 10-50 9-76S6-111-1-128M0-2C-16-28-30-45-38-66S-40-100-53-113M-1-4C20-33 40-39 50-62S62-84 76-98M0 0C-24-16-35-23-57-32S-79-44-91-52M-13-24C-17-48-12-68-24-83M13-57C29-74 36-92 36-111"/>
-          <path d="M-38-66-55-78-66-91M-49-74-53-91M-39-92-32-103-31-113M-50-105-63-109-71-118M7-99-7-108-12-121M9-87 18-106 17-119M36-104 46-114 49-124M49-62 68-67 84-82M66-68 72-81M28-40 54-45 71-57M-57-32-77-33-87-38M-76-41-77-56M-24-78-35-87"/>
-        </g>
-        <g class="contour-shell" transform="translate(161 437) scale(.68)">
-          <use href="#contour-shell"/>
-        </g>
-        <g class="contour-ground">
-          <path d="M-15 442Q28 432 58 434T122 439Q146 433 161 438T205 431Q235 403 265 421T335 430Q366 437 405 433T473 412Q515 392 574 421"/>
-          <path d="M229 440Q268 418 300 437M354 441Q407 448 438 434T490 418Q526 412 574 438M397 448Q437 437 474 430T551 437"/>
-          <path d="M351 430Q378 410 393 401T425 397Q452 408 474 412"/>
-          <path class="contour-fine" d="M364 426Q389 407 405 403T439 407M382 414Q401 405 416 407M26 427Q57 416 84 425M58 415Q81 399 110 405"/>
-        </g>
-      </svg>
+      <div class="seabed-edge seabed-edge--left seabed-baked">
+<img class="seabed-baked-layer contour-kelp contour-kelp--blue" src="assets/tujiang-landing-ocean-v33/left-blue.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--violet" src="assets/tujiang-landing-ocean-v33/left-violet.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--short" src="assets/tujiang-landing-ocean-v33/left-short.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer" src="assets/tujiang-landing-ocean-v33/left-floor.png" width="1120" height="880" alt="" draggable="false">
+</div>
+      <div class="seabed-edge seabed-edge--right seabed-baked">
+<img class="seabed-baked-layer contour-kelp contour-kelp--blue" src="assets/tujiang-landing-ocean-v33/right-blue.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--violet" src="assets/tujiang-landing-ocean-v33/right-violet.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer contour-kelp contour-kelp--short" src="assets/tujiang-landing-ocean-v33/right-short.png" width="1120" height="880" alt="" draggable="false">
+<img class="seabed-baked-layer" src="assets/tujiang-landing-ocean-v33/right-floor.png" width="1120" height="880" alt="" draggable="false">
+</div>
     </div>
     <canvas id="ocean-canvas"></canvas>
     <div class="ocean-vignette"></div>
@@ -134,7 +72,7 @@
   <div class="landing-shell">
     <header class="site-header">
       <a class="brand" href="index.html#home" aria-label="图匠 AI，进入工作台">
-        <img src="assets/tujiang-brand/tujiang-logo-from-live-ui.png" width="112" height="58" alt="图匠 AI TUJIANG">
+        <img src="assets/tujiang-landing-ocean-v33/logo-white-alpha.png" width="112" height="58" alt="图匠 AI TUJIANG">
       </a>
       <nav class="header-nav" aria-label="探索图匠功能">
         <a href="index.html#home">沉浸画廊</a>
